@@ -1,10 +1,7 @@
 import { Component } from '@angular/core';
-
-//add esses imports
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { SharedService } from 'src/app/shared/shared.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TeacherService } from '../teacher.service';
 
 @Component({
@@ -12,6 +9,7 @@ import { TeacherService } from '../teacher.service';
   templateUrl: './teacher-form.component.html',
   styleUrls: ['./teacher-form.component.scss']
 })
+
 export class TeacherFormComponent {
   teacher: any = {};
   form = new FormGroup({});
@@ -27,7 +25,7 @@ export class TeacherFormComponent {
           type: 'input',
           props: {
             label: 'Nome',
-            placeholder: 'Nome do Professor',
+            placeholder: 'Primeiro do Professor',
             required: true,
           },
         },
@@ -35,60 +33,12 @@ export class TeacherFormComponent {
           key: 'course_id',
           type: 'input',
           props: {
-            label: 'Id do Curso',
-            required: true
+            label: 'Numero do Curso',
+            placeholder: 'Numero do Curso',
+            required: true,
           },
         }
       ]
     }
-  ];
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private teacherService: TeacherService,
-    private sharedService: SharedService
-  ) {
-
-    this.route.queryParams.subscribe(async (params: any) => {
-      if (params.id !== undefined && params.id !== null) {
-        this.teacher = await this.teacherService.get<any>({
-          url: `http://localhost:3000/teacher/${params.id}`,
-          params: {
-
-          }
-        });
-        this.model = this.teacher;
-      } else {
-        this.model = {}
-      }
-
-    });
-  }
-
-  async onSubmit(): Promise<void> {
-    if (this.form.valid) {
-      if (this.model?.id !== undefined && this.model?.id !== null) {
-        this.teacher = await this.teacherService.put<any>({
-          url: `http://localhost:3000/updateTeacher/${this.model?.id}`,
-          params: {
-
-          },
-          data: this.model
-        });
-
-      } else {
-        delete this.model?.id;
-        await this.teacherService.post<any>({
-          url: `http://localhost:3000/addTeacher`,
-          params: {
-
-          },
-          data: this.model
-        })
-      }
-
-    }
-    await this.router.navigate(['/teachers']);
-  }
+  ]
 }
