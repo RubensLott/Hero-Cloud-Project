@@ -1,0 +1,57 @@
+{
+  "name": "lgpd-front",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^20.1.8",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/platform-browser-dynamic": "^20.0.7",
+    "@angular/router": "^22.3.2",
+    "@fortawesome/angular-fontawesome": "^5.1.0",
+    "@fortawesome/fontawesome-svg-core": "^6.2.0",
+    "@fortawesome/free-solid-svg-icons": "^6.2.0",
+    "@ng-bootstrap/ng-bootstrap": "^21.0.0",
+    "@ngx-formly/bootstrap": "^6.0.4",
+    "@ngx-formly/core": "^6.0.4",
+    "approve": "^0.0.12",
+    "axios": "^1.2.2",
+    "bootstrap": "^5.2.3",
+    "fullscreen": "^1.1.1",
+    "http": "^0.0.1-security",
+    "jquery": "^3.6.3",
+    "rxjs": "~7.5.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.12.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^22.3.0",
+    "@angular/cli": "^15.2.11",
+    "@angular/compiler-cli": "^22.3.2",
+    "@types/axios": "^0.14.0",
+    "@types/jasmine": "~4.3.0",
+    "jasmine-core": "~4.5.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.1.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.0.0",
+    "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "@fortawesome/fontawesome-common-types@6.2.1": true,
+    "@fortawesome/fontawesome-svg-core@6.2.1": true,
+    "@fortawesome/free-solid-svg-icons@6.2.1": true,
+    "esbuild@0.17.8": true
+  }
+}
